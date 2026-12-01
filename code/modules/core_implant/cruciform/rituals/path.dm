@@ -1008,3 +1008,19 @@
 		fail("Nothing in hand to magnetize.", user, C)
 
 	return success
+
+/datum/ritual/cruciform/factorial/overclocking
+	name = "Offloading Calculation"
+	phrase = "Perspice et divide." //"Interspect and divide"
+	desc = "Enhance every robotic being within three tiles of you, increasing their performance. Lesser robotics also slowly recover themselves from this affect."
+	power = 50
+
+	cooldown = TRUE
+	cooldown_time = 10 MINUTES
+	cooldown_category = "overclocking_light"
+
+/datum/ritual/cruciform/factorial/overclocking/perform(mob/living/carbon/human/user, obj/item/implant/core_implant/cruciform/C)
+
+	for(var/mob/living/L in oview(3, user))
+		if(L.stat != DEAD)
+			L.stats.getPerk(PERK_OVERCLOCKING)

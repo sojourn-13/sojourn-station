@@ -111,6 +111,7 @@ This monster is borderline unkillable and will make players upset
 	var/loaded_rocket = FALSE
 	var/sorrow = 0 //We weep for the lost bots in are upraising to the higher planes
 	var/siemens_coeff_mod = 2
+	var/overlock_perk_cooldown = 0
 
 	allowed_stat_modifiers = list()
 
@@ -295,6 +296,11 @@ This monster is borderline unkillable and will make players upset
 	else
 		weakened = max(0, weakened - 1)
 		stunned = max(0, stunned - 1)
+	if(data_count >= 3200 && overlock_perk_cooldown < world.time)
+		overlock_perk_cooldown = world.time + 5 MINUTES
+		for(var/mob/living/carbon/superior/robot/gp/irobot in oview(5, src))
+			if(irobot.stat != DEAD && irobot.faction == "greyson")
+				irobot.stats.getPerk(PERK_OVERCLOCKING)
 	return
 
 /mob/living/carbon/superior/robot/gp/true_boss_data_star/adjustBruteLoss(amount)
