@@ -442,6 +442,141 @@
 	var/gruges = 0
 	var/malice = 0
 
+/datum/perk/cooldown/overclocking
+	name = "Offloaded Calculations"
+	desc = "Something is making many calculations on your behalf."
+	gain_text = null
+	lose_text = null
+	icon_state = "overclocking"
+	var/overlay_to_give = ""
+	var/mobtype = null
+	var/mob/living/silicon/robot/R
+	var/mob/living/carbon/superior/robot/SR
+	var/mob/living/carbon/human/SSR
+	var/image/overlay_i = null
+	perk_lifetime = 1 MINUTES
+
+/datum/perk/cooldown/overclocking/assign(mob/living/L)
+	..()
+	if(istype(holder, /mob/living/silicon/robot))
+		mobtype = "silicon"
+		R = holder
+		R.power_efficiency += 0.5
+		if(holder.faction == "greyson")
+			overlay_to_give = "overclocked_gp"
+		if(!overlay_to_give)
+			overlay_to_give = "overclock"
+	if(istype(holder, /mob/living/silicon/ai))
+		mobtype = "ai"
+		//Rare intraction!
+		if(holder.faction == "greyson")
+			overlay_to_give = "overclocked_gp"
+		if(!overlay_to_give)
+			overlay_to_give = "overclock"
+	if(istype(holder, /mob/living/carbon/superior/robot))
+		SR = holder
+		SR.melee_damage_lower += 3
+		SR.melee_damage_upper += 3
+		SR.blocking_slowdown -= 1
+		SR.flash_resistances += 10
+		SR.delay_for_range -= 0.5 SECONDS
+		SR.delay_for_rapid_range -= 0.35 SECONDS
+		SR.delay_for_all -= 0.25 SECONDS
+		for(var/key in SR.armor)
+			if(key == "melee")
+				SR.armor[key] += 3
+			if(key == "bullet")
+				SR.armor[key] += 2
+			if(key == "energy")
+				SR.armor[key] += 1
+		mobtype = "npc"
+		if(holder.faction == "greyson")
+			overlay_to_give = "overclocked_gp"
+		if(istype(holder, /mob/living/carbon/superior/robot/church))
+			overlay_to_give = "overclocked"
+		if(!overlay_to_give)
+			overlay_to_give = "overclock"
+	if(ishuman(holder))
+		var/mob/living/carbon/human/H = holder
+		if(H.species.reagent_tag == IS_SYNTHETIC)
+			mobtype = "human"
+			SSR = holder
+			SSR.cqc_damage_multiplier += 0.1
+			SSR.punch_damage_increase += 3
+			SSR.added_movedelay -= 1
+			SSR.shock_resist += 1
+
+			if(holder.faction == "greyson")
+				overlay_to_give = "overclocked_gp"
+
+			//Of course you would get the proper verson, you are beloved!
+			var/obj/item/implant/core_implant/cruciform/CI
+			CI = H.get_core_implant(/obj/item/implant/core_implant/cruciform)
+			if(CI && CI.active)
+				overlay_to_give = "overclocked"
+
+			if(!overlay_to_give)
+				overlay_to_give = "overclock"
+
+	if(overlay_to_give)
+		overlay_i = image('icons/mob/misc_overlays.dmi',overlay_to_give)
+		overlay_i.pixel_y += 16
+		holder.add_overlay(overlay_i)
+		to_chat(holder, SPAN_NOTICE("01001000 01100101 01101100 01101100 01101111 00100000 01010111 01101111 01110010 01101100 01100100 00101110"))
+
+	else
+		perk_lifetime = 1
+
+/datum/perk/cooldown/overclocking/on_process()
+	..()
+	if(mobtype)
+		switch(mobtype)
+			if("human")
+				SSR.recoil -= 3
+			if("npc")
+				SR.adjustBruteLoss(-1)
+				SR.adjustFireLoss(-1)
+			if("silicon")
+				R.recoil -= 3
+			if("ai")
+				holder.adjustBruteLoss(-1)
+				holder.adjustFireLoss(-1)
+
+/datum/perk/cooldown/overclocking/remove(mob/living/L)
+	if(overlay_to_give)
+		holder.cut_overlay(overlay_i)
+		overlay_i = null
+		to_chat(holder, SPAN_NOTICE("01000111 01101111 01101111 01100100 01100010 01111001 01100101 00101110"))
+
+	if(R)
+		R.power_efficiency -= 0.5
+		R = null
+	if(SR)
+		SR.melee_damage_lower -= 3
+		SR.melee_damage_upper -= 3
+		SR.blocking_slowdown += 1
+		SR.flash_resistances -= 10
+		SR.delay_for_range += 0.5 SECONDS
+		SR.delay_for_rapid_range += 0.35 SECONDS
+		SR.delay_for_all += 0.25 SECONDS
+		for(var/key in SR.armor)
+			if(key == "melee")
+				SR.armor[key] -= 3
+			if(key == "bullet")
+				SR.armor[key] -= 2
+			if(key == "energy")
+				SR.armor[key] -= 1
+		mobtype = "npc"
+		SR = null
+	if(SSR)
+		SSR.cqc_damage_multiplier -= 0.1
+		SSR.punch_damage_increase -= 3
+		SSR.added_movedelay += 1
+		SSR.shock_resist -= 1
+		SSR = null
+
+	..()
+
 
 //Lot of the affects are in kaiser.dm with its melee
 /datum/perk/cooldown/a_kaisers_decisive_strike
@@ -500,4 +635,5 @@
 	gain_text = "March. March. Consume."
 	lose_text = null
 	var/warnings = 0
+
 
