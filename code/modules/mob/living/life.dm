@@ -86,11 +86,6 @@
 
 	handle_regular_hud_updates()
 
-	var/turf/T = get_turf(src)
-	if(T)
-		if(registered_z != T.z)
-			update_z(T.z)
-
 /mob/living/proc/Life_Check_Light()
 	if (HasMovementHandler(/datum/movement_handler/mob/transformation/))
 		return

@@ -36,15 +36,16 @@
 	var/turf/our_turf = get_turf(src)
 	if(!our_turf)
 		return FALSE
+	var/list/visible_targets = view(src, viewRange)
 
 	// Mobs
-	for(var/mob/living/L in view(src, viewRange))
+	for(var/mob/living/L in visible_targets)
 		if(isValidAttackTarget(L))
 			if(L.target_dummy && prioritize_dummies) //We are target before anyone, quick return
 				return L
 			filteredTargets += L
 
-	for(var/obj/machinery/A in view(src, viewRange))
+	for(var/obj/machinery/A in visible_targets)
 
 		// Turrets
 		if(istype(A, /obj/machinery/tesla_turret) || istype(A, /obj/machinery/porta_turret) || istype(A, /obj/machinery/power/os_turret))
@@ -52,7 +53,7 @@
 				filteredTargets += A
 
 	// Mechas
-	for(var/obj/mecha/M in view(src, viewRange))
+	for(var/obj/mecha/M in visible_targets)
 		if(isValidAttackTarget(M))
 			filteredTargets += M
 
