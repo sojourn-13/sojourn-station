@@ -95,9 +95,12 @@
 		chem_effects.Cut()
 
 		//If a mob dosnt have one of these then something is wrong with that mob!
-		touching.metabolize()
-		ingested.metabolize()
-		bloodstr.metabolize()
+		if(touching && touching.reagent_list.len)
+			touching.metabolize()
+		if(ingested && ingested.reagent_list.len)
+			ingested.metabolize()
+		if(bloodstr && bloodstr.reagent_list.len)
+			bloodstr.metabolize()
 
 		metabolism_effects.process()
 

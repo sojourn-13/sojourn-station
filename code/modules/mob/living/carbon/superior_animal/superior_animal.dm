@@ -522,9 +522,9 @@
 /mob/living/carbon/superior/handle_chemicals_in_body()
 	if(reagents)
 		chem_effects.Cut()
-		if(touching)
+		if(touching && touching.reagent_list.len)
 			touching.metabolize()
-		if(bloodstr)
+		if(bloodstr && bloodstr.reagent_list.len)
 			bloodstr.metabolize()
 
 	/*
