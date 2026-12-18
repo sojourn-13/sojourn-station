@@ -75,6 +75,31 @@
 	fancy_attack_overlay = "voidwolf_slash_flick"
 	fancy_attack_shading = "#9b111e" //Ruby
 
+/mob/living/carbon/superior/human/voidwolf/bullet_act(var/obj/item/projectile/Proj)
+	if(!Proj)
+		return
+	// are we in the way of are fire support? Get out of the way! Maybe?
+	if(!ranged && Proj.firer && Proj.firer.faction == faction)
+		var/atom/targetted_mob = (target_mob?.resolve())
+		if(targetted_mob && Adjacent(targetted_mob))
+			var/list/dodge_directions = list(
+				reverse_direction(targetted_mob.dir),
+				turn(targetted_mob.dir, 90),
+				turn(targetted_mob.dir, -90)
+			)
+			while(dodge_directions.len)
+				var/direction = pick(dodge_directions)
+				dodge_directions -= direction
+				var/turf/destination = get_step(targetted_mob, direction)
+				if(!destination || destination == get_turf(src))
+					continue
+				target_location = WEAKREF(destination)
+				INVOKE_ASYNC(SSmove_manager, /datum/controller/subsystem/move_manager/proc/move_to, src, target_location?.resolve(), 0, movement_delay())
+				break
+
+	. = ..()
+
+
 /mob/living/carbon/superior/human/voidwolf/handle_breath(datum/gas_mixture/breath) //we have are own air supplies
 	return
 
