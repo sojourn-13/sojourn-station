@@ -91,7 +91,7 @@
 				var/direction = pick(dodge_directions)
 				dodge_directions -= direction
 				var/turf/destination = get_step(targetted_mob, direction)
-				if(!destination || destination == get_turf(src))
+				if(!destination || destination.is_wall || destination.is_hole || destination == get_turf(src))
 					continue
 				target_location = WEAKREF(destination)
 				INVOKE_ASYNC(SSmove_manager, /datum/controller/subsystem/move_manager/proc/move_to, src, target_location?.resolve(), 0, movement_delay())
