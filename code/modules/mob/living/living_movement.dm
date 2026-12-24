@@ -27,5 +27,11 @@
 			if(stats.getPerk(PERK_NT_FURIOSO) && prob(25 * spear_arts.swings) && spear_arts.swings >= 1)
 				tally -= 0.5
 
+	if(stats.getPerk(PERK_VEO))
+		var/datum/perk/vast_endless_ocean/VEO = stats.getPerk(PERK_VEO)
+		if(VEO.footworks)
+			tally -= min(VEO.footworks, 3)
+			VEO.footworks -= 1
+
 
 	return tally

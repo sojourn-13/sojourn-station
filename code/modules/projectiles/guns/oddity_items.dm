@@ -945,7 +945,80 @@
 	.=..()
 	refresh_upgrades()
 
+//To good to be a Marqua shuttle goodie...
+/obj/item/tool/watercutter
+	name = "Vast Endless Ocean technoblade Watercutter"
+	desc = "An anomalous weapon created by an unknown person (or group?), their work marked by a blue cross, these items are known to vanish and reappear when left alone. \
+	A technoblade, what at a glance looks like engravings of water are millions of tiney circuitboards and \
+	other eletricon devices nested in every pattern."
+	icon = 'icons/obj/weapons.dmi'
+	icon_state = "watercutter"
+	item_state = "claymore"
+	sharp = TRUE
+	edge = TRUE
+	w_class = ITEM_SIZE_BULKY
+	slot_flags = SLOT_BELT
+	force = WEAPON_FORCE_PAINFUL - 1 //We get it back with art_level
+	armor_divisor = ARMOR_PEN_SHALLOW
+	attack_verb = list("cut", "sliced", "cleaved")
+	hitsound = 'sound/weapons/bladeslice.ogg'
+	tool_qualities = list(QUALITY_CUTTING = 15)
+	structure_damage_factor = STRUCTURE_DAMAGE_BLADE
+	embed_mult = 0 //We are fancy
+	max_upgrades = 0 //No...
 
+/obj/item/tool/watercutter/equipped(mob/user, slot)
+	..()
+	if(isliving(user))
+		user.stats.addPerk(PERK_VEO)
+
+/obj/item/tool/watercutter/attack_self(mob/user)
+	var/datum/perk/vast_endless_ocean/art = user.stats?.getPerk(PERK_VEO)
+	if(!art)
+		user.stats.addPerk(PERK_VEO)
+		art = user.stats.getPerk(PERK_VEO)
+	if(art)
+		art.open_menu()
+
+/obj/item/tool/watercutter/resolve_attackby(mob/living/M, mob/living/user, var/target_zone)
+	if(!M || !user)
+		return ..()
+
+	var/datum/perk/vast_endless_ocean/art = user.stats?.getPerk(PERK_VEO)
+	if(!art)
+		user.stats.addPerk(PERK_VEO)
+		art = user.stats.getPerk(PERK_VEO)
+	if(!art)
+		return ..()
+
+	force += art.art_level / 2 //We have a LOT going for us so constently getting damage is a lot
+
+	if(art.damage_bonus_next)
+		force *= 1.2
+		art.damage_bonus_next = FALSE
+
+	if(art.selected_movement == 2)
+		force *= 1.25
+		armor_divisor = max(1, armor_divisor * 0.5)
+
+	if(art.selected_movement == 5)
+		force *= 0.7
+		armor_divisor = armor_divisor * 2
+
+	var/valid_record_target = FALSE
+	if(isliving(M) && M.stat != DEAD && M != user) //No hitting yourself
+		valid_record_target = TRUE
+	. = ..()
+
+	refresh_upgrades()
+
+	if(!.)
+		return
+
+	art.execute_movement(art.selected_movement, M, user)
+	if(valid_record_target)
+		art.record_use(M)
+	art.advance_after_attack()
 
 // Shield
 

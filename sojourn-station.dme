@@ -1373,6 +1373,7 @@
 #include "code\game\objects\items\weapons\tools\surgicaldrills.dm"
 #include "code\game\objects\items\weapons\tools\sword.dm"
 #include "code\game\objects\items\weapons\tools\tape.dm"
+#include "code\game\objects\items\weapons\tools\watercutter.dm"
 #include "code\game\objects\items\weapons\tools\weldingtools.dm"
 #include "code\game\objects\items\weapons\tools\wirecutters.dm"
 #include "code\game\objects\items\weapons\tools\wrenches.dm"
