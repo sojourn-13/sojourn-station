@@ -614,13 +614,13 @@
 //Recovery of their ails, the strike was landed or the foe has left, may even have won that battle
 /datum/perk/cooldown/a_kaisers_decisive_strike/remove(mob/living/L)
 	if(isanimal(holder))
-		var/mob/living/simple/A = L
+		var/mob/living/simple/A = holder
 		A.melee_damage_lower += 3
 		A.melee_damage_upper += 3
 		A.adjustBruteLoss(15)
 
 	if(issuperioranimal(holder))
-		var/mob/living/carbon/superior/S = L
+		var/mob/living/carbon/superior/S = holder
 		S.melee_damage_lower += 3
 		S.melee_damage_upper += 3
 		S.blocking_slowdown -= 3
