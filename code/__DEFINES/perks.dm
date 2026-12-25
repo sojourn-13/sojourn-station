@@ -275,6 +275,7 @@
 
 // Weapon Arts
 #define PERK_IGA /datum/perk/cooldown/ignis_gladius_artium
+#define PERK_VEO /datum/perk/vast_endless_ocean
 
 #define PERK_NT_SWORDS /datum/perk/cooldown/nt_swords
 #define PERK_NT_SHIELD /datum/perk/cooldown/nt_shield
