@@ -60,11 +60,13 @@
 	add_language(LANGUAGE_SABLEKYNE)
 	init_id()
 	init_subsystems()
+	check_HUD()
 
 /mob/living/silicon/New()
 	..()
 	if(ckey)
 		recalibrate_hotkeys()
+	check_HUD()
 
 /mob/living/silicon/Destroy()
 	GLOB.silicon_mob_list -= src
@@ -88,6 +90,7 @@
 	name = real_name
 	create_or_rename_email(pickedName, "root.rt")
 	recalibrate_hotkeys()
+	check_HUD()
 
 /mob/living/silicon/proc/show_laws()
 	return

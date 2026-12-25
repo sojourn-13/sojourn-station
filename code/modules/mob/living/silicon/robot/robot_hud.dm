@@ -41,7 +41,7 @@
 	create_HUDinventory()
 	create_HUDfrippery()
 	create_HUDtech()
-	show_HUD()
+	check_HUD()
 	return
 
 
