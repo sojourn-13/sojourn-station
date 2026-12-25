@@ -546,6 +546,7 @@
 /mob/living/carbon/superior/Life()
 	ticks_processed++
 	handle_regular_hud_updates()
+	LEGACY_SEND_SIGNAL(src, COMSIG_MOB_LIFE)
 	if(!reagent_immune)
 		handle_chemicals_in_body() //not under ai_inactive, because of shit like blattedin
 

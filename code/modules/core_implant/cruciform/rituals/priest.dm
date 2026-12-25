@@ -910,6 +910,23 @@
 			for(var/obj/machinery/hivemind_machine/Mevil in oview(6, user))
 				Mevil.take_damage(holy_power * 5) //We hate you, Die
 
+/datum/ritual/cruciform/priest/overclocking
+	name = "Offload Calculations"
+	phrase = "Multae manus opus leve reddunt." //"Many hands make light work."
+	desc = "Enhance every robotic being within six tiles of you, increasing their performance. Lesser robotics also slowly recover themselves from this affect."
+	power = 30
+	category = "Vitae"
+
+	cooldown = TRUE
+	cooldown_time = 10 MINUTES
+	cooldown_category = "overclocking"
+
+/datum/ritual/cruciform/priest/overclocking/perform(mob/living/carbon/human/user, obj/item/implant/core_implant/cruciform/C)
+
+	for(var/mob/living/L in oview(6, user))
+		if(L.stat != DEAD)
+			L.stats.getPerk(PERK_OVERCLOCKING)
+
 //Promotions and Access litanies
 /datum/ritual/targeted/cruciform/priest/upgrade_kit
 	name = "Prepare the Way"

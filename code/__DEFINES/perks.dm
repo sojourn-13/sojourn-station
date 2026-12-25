@@ -272,6 +272,7 @@
 #define PERK_ARTIST_NO /datum/perk/cooldown/artist_no
 //Church Cooldown
 #define PERK_JUDGMENT_HASTE /datum/perk/cooldown/judgment_haste
+#define PERK_OVERCLOCKING /datum/perk/cooldown/overclocking
 
 // Weapon Arts
 #define PERK_IGA /datum/perk/cooldown/ignis_gladius_artium
