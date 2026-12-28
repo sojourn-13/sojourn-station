@@ -217,6 +217,7 @@
 	hud_list[SPECIALROLE_HUD] = image('icons/mob/hud.dmi', src, "hudblank")
 
 	create_HUD()
+	check_HUD()
 
 /mob/living/silicon/robot/proc/recalculate_synth_capacities()
 	if(!module || !module.synths)
@@ -239,10 +240,12 @@
 
 	playsound(loc, 'sound/voice/liveagain.ogg', 75, 1)
 	AddMovementHandler(/datum/movement_handler/robot/use_power, /datum/movement_handler/mob/space)
+	check_HUD()
 
 /mob/living/silicon/robot/SetName(pickedName as text)
 	custom_name = pickedName
 	updatename()
+	check_HUD()
 
 /mob/living/silicon/robot/proc/sync()
 	if(lawupdate && connected_ai)
@@ -403,6 +406,7 @@
 		else
 			flavor_text = client.prefs.flavour_texts_robot["Default"]
 		ooc_text = client.prefs.ooc_text
+	check_HUD()
 
 /mob/living/silicon/robot/verb/Namepick()
 	set category = "Silicon Commands"
