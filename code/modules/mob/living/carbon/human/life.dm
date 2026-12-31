@@ -1113,7 +1113,8 @@
 				if(E.status & ORGAN_WOUNDED)
 					holder.add_overlay("hud_generic_wound")
 
-
+			if(chem_effects[CE_TOXIN] && chem_effects[CE_TOXIN] >= (0.85 + (chem_effects[CE_ANTITOX]) * 0.5)) //We are more sensitive to toxins then are gamer hud
+				holder.add_overlay("hud_toxins")
 
 			if(vessel)
 				var/blood_volume = vessel.get_reagent_amount("blood")
