@@ -683,7 +683,8 @@
 /obj/screen/toxin
 	name = "toxin"
 	desc = "Warns you that there might be plasma or other bad gases in the air you're on.\
-	<br>Being in an environment with harmful gases without a voidsuit is probably fatal."
+	<br>Being in an environment with harmful gases without a voidsuit is probably fatal.\
+	<br>Also warns you if you have toxins in blood that."
 	icon = 'icons/mob/screen/ErisStyle.dmi'
 	icon_state = "tox0"
 	screen_loc = "15,10"
@@ -692,6 +693,8 @@
 /obj/screen/toxin/New()
 	..()
 	ovrls["tox1"] += new /image/no_recolor(icon = src.icon, icon_state ="tox1")
+	ovrls["tox2"] += new /image/no_recolor(icon = src.icon, icon_state ="tox2")
+	ovrls["tox3"] += new /image/no_recolor(icon = src.icon, icon_state ="tox3")
 	update_icon()
 
 /obj/screen/toxin/Process()
@@ -701,10 +704,14 @@
 	var/mob/living/carbon/human/H = parentmob
 	cut_overlays()
 	if(H.plasma_alert)
-		add_overlay( ovrls["tox1"])
-//		icon_state = "tox1"
-//	else
-//		icon_state = "tox0"
+		if(H.chem_effects[CE_TOXIN] >= (1.15 + H.chem_effects[CE_ANTITOX]))
+			add_overlay( ovrls["tox3"])
+		else
+			add_overlay( ovrls["tox1"])
+	else
+		if(H.chem_effects[CE_TOXIN] && H.chem_effects[CE_TOXIN] >= (1.15 + H.chem_effects[CE_ANTITOX]))
+			add_overlay( ovrls["tox2"])
+
 
 /obj/screen/toxin/DEADelize()
 	cut_overlays()

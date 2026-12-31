@@ -222,7 +222,7 @@
 		return
 	M.drowsyness = max(0, M.drowsyness - 0.6 * effect_multiplier)
 	M.adjust_hallucination(-0.9 * effect_multiplier)
-	M.add_chemical_effect(CE_ANTITOX, 2)
+	M.add_chemical_effect(CE_ANTITOX, 2 + dose / 4)
 	holder.remove_reagent("pararein", 0.8 * effect_multiplier)
 	holder.remove_reagent("carpotoxin", 0.4 * effect_multiplier) // Fish recipes no longer contain carpotoxin, but good in cases of poisoning.
 	holder.remove_reagent("toxin", 0.4 * effect_multiplier)
@@ -244,7 +244,7 @@
 /datum/reagent/medicine/lg_antitoxin/affect_blood(mob/living/carbon/M, alien, effect_multiplier)
 	M.drowsyness = max(0, M.drowsyness - 0.6 * effect_multiplier)
 	M.adjust_hallucination(-0.2 * effect_multiplier)
-	M.add_chemical_effect(CE_ANTITOX, 1)
+	M.add_chemical_effect(CE_ANTITOX, 1 + dose / 8)
 
 	holder.remove_reagent("pararein", 0.2 * effect_multiplier)
 	holder.remove_reagent("carpotoxin", 0.1 * effect_multiplier)
@@ -395,7 +395,7 @@
 		return
 	M.adjustOxyLoss(-0.6 * effect_multiplier)
 	M.heal_organ_damage(0.3 * effect_multiplier, 0.3 * effect_multiplier)
-	M.add_chemical_effect(CE_ANTITOX, 1)
+	M.add_chemical_effect(CE_ANTITOX, 1 + dose / 10)
 	M.add_chemical_effect(CE_BLOODCLOT, 0.1)
 
 /datum/reagent/medicine/tricordrazine/overdose(mob/living/carbon/human/user, alien)
@@ -428,7 +428,7 @@
 		M.add_chemical_effect(CE_ONCOCIDAL, 1)
 		M.add_chemical_effect(CE_OXYGENATED, 1)
 		M.add_chemical_effect(CE_BLOODCLOT, 0.50)
-		M.add_chemical_effect(CE_ANTITOX, 2)
+		M.add_chemical_effect(CE_ANTITOX, 2 + dose / 2)
 		M.add_chemical_effect(CE_ANTIBIOTIC, 5)
 		M.add_chemical_effect(CE_PULSE, -2)
 		M.adjustOxyLoss(-(1 + (M.getOxyLoss() * 0.05)) * effect_multiplier)
@@ -450,7 +450,7 @@
 		M.add_chemical_effect(CE_ONCOCIDAL, 2)
 		M.add_chemical_effect(CE_OXYGENATED, 2)
 		M.add_chemical_effect(CE_BLOODCLOT, 1)
-		M.add_chemical_effect(CE_ANTITOX, 2)
+		M.add_chemical_effect(CE_ANTITOX, 2 + dose / 2)
 		M.add_chemical_effect(CE_ANTIBIOTIC, 5)
 		M.add_chemical_effect(CE_PULSE, -2)
 		M.adjustOxyLoss(-(1 + (M.getOxyLoss() * 0.05)) * effect_multiplier)
@@ -766,7 +766,7 @@ We don't use this but we might find use for it. Porting it since it was updated 
 /datum/reagent/medicine/peridaxon/affect_blood(mob/living/carbon/M, alien, effect_multiplier)
 	M.add_chemical_effect(CE_ONCOCIDAL, 1)
 	M.add_chemical_effect(CE_BLOODCLOT, 1)
-	M.add_chemical_effect(CE_ANTITOX, 2)
+	M.add_chemical_effect(CE_ANTITOX, 2 + dose)
 
 /datum/reagent/medicine/peridaxon/overdose(mob/living/carbon/M, alien)
 	. = ..()
@@ -942,7 +942,7 @@ We don't use this but we might find use for it. Porting it since it was updated 
 
 /datum/reagent/medicine/spaceacillin/affect_blood(var/mob/living/carbon/M, var/alien, var/effect_multiplier)
 	M.add_chemical_effect(CE_ANTIBIOTIC, 5)
-	M.add_chemical_effect(CE_ANTITOX, 1)
+	M.add_chemical_effect(CE_ANTITOX, 1 + dose / 12)
 
 /datum/reagent/medicine/sterilizine
 	name = "Sterilizine"
@@ -1614,7 +1614,7 @@ We don't use this but we might find use for it. Porting it since it was updated 
 /datum/reagent/medicine/hand_tea/affect_ingest(mob/living/carbon/M, alien, effect_multiplier)
 	M.drowsyness = max(0, M.drowsyness - 0.6 * effect_multiplier)
 	M.adjust_hallucination(-0.9 * effect_multiplier)
-	M.add_chemical_effect(CE_ANTITOX, 4)
+	M.add_chemical_effect(CE_ANTITOX, 4 + dose / 12)
 	holder.remove_reagent("pararein", 0.8 * effect_multiplier)
 	holder.remove_reagent("carpotoxin", 0.4 * effect_multiplier) // Fish recipes no longer contain carpotoxin, but good in cases of poisoning.
 	holder.remove_reagent("toxin", 0.4 * effect_multiplier)
@@ -1675,7 +1675,7 @@ We don't use this but we might find use for it. Porting it since it was updated 
 
 /datum/reagent/medicine/plump_tea/affect_ingest(var/mob/living/carbon/M, var/alien, var/effect_multiplier) //uniquely, this means that there's now a way  to ingest your antibiotic
 	M.add_chemical_effect(CE_ANTIBIOTIC, 7)
-	M.add_chemical_effect(CE_ANTITOX, 2)
+	M.add_chemical_effect(CE_ANTITOX, 2 + dose / 12)
 
 /datum/reagent/medicine/plump_tea/overdose(mob/living/carbon/M, alien)
 	M.add_chemical_effect(CE_TOXIN, dose / 4)
